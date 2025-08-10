@@ -57,12 +57,6 @@ class HospitalResource extends Resource
 
                 Section::make('Blood Bank Details')
                     ->schema([
-                        TextInput::make('blood_bank_capacity')
-                            ->numeric()
-                            ->required()
-                            ->minValue(0)
-                            ->suffix('units')
-                            ->placeholder('Enter blood bank capacity in units'),
                         Toggle::make('is_active')
                             ->label('Active for Blood Donation')
                             ->default(true)
