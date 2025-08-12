@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('donations', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('hospital_id')->nullable()->constrained()->nullOnDelete();
-            $table->enum('blood_type', ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']);
-            $table->float('quantity')->default(1);
+            $table->foreignId('hospital_id')->constrained()->onDelete('cascade');
+            $table->string('blood_type');
+            $table->integer('quantity');
             $table->date('donation_date');
             $table->text('notes')->nullable();
             $table->timestamps();

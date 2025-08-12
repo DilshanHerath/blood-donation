@@ -14,16 +14,6 @@ class Donation extends Model
         'notes',
     ];
 
-    protected $casts = [
-        'quantity' => 'float',
-        'donation_date' => 'date',
-    ];
-
-    public function donor()
-    {
-        return $this->belongsTo(Donor::class);
-    }
-
     public function hospital()
     {
         return $this->belongsTo(Hospital::class);

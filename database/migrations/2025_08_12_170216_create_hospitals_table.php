@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('email');
             $table->string('contact_person')->nullable();
             $table->string('license_number')->unique()->nullable();
+            $table->string('password')->nullable();
             $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
