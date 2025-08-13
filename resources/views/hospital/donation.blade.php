@@ -13,8 +13,8 @@
 <body>
 
     <div class="min-h-screen bg-gray-100 flex items-center justify-center p-4">
-        <div class="bg-white rounded-xl shadow-lg w-full max-w-lg p-8">
-            <h2 class="text-2xl font-bold mb-6 text-center text-gray-800">Add Blood Donation</h2>
+        <div class="bg-white rounded-xl shadow-lg w-full max-w-2xl p-8">
+            <h2 class="text-3xl font-bold mb-8 text-center text-gray-800">Hospital Blood Donation</h2>
 
             @if (session('success'))
                 <p class="mb-4 text-green-600">{{ session('success') }}</p>
@@ -100,6 +100,12 @@
                     </button>
                 </div>
             </form>
+            <div class="mt-6 text-center">
+                <a href="/"
+                    class="inline-flex items-center px-4 py-2 bg-gray-200 text-gray-800 rounded-md shadow-sm hover:bg-gray-300 transition">
+                    <i class="fas fa-home mr-2"></i> Back to Home
+                </a>
+            </div>
         </div>
     </div>
 

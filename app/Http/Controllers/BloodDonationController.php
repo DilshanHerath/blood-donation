@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Donation;
+use App\Models\DonationRequest;
+use App\Models\Donor;
 use App\Models\Hospital;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -23,9 +25,6 @@ class BloodDonationController extends Controller
         //
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
         $hospitals = Hospital::where('is_active', 1)->get();
@@ -48,35 +47,38 @@ class BloodDonationController extends Controller
         return redirect()->back()->with('success', 'Blood donation record added successfully.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function donorRequestForm()
     {
-        //
+        $hospitals = Hospital::orderBy('name')->get();
+        $donors = Donor::orderBy('full_name')->get();
+        return view('donor.request', compact(['hospitals', 'donors']));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function donorDonationStore(Request $request)
     {
-        //
-    }
+        try {
+            $request->validate([
+                'hospital_id' => 'required',
+                'donor_id' => 'required',
+                'blood_type' => 'required|in:A+,A-,B+,B-,O+,O-,AB+,AB-',
+                'units' => 'required|integer|min:1',
+                'request_date' => 'required|date|after_or_equal:today',
+                'notes' => 'nullable|string|max:500',
+            ]);
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
+            DonationRequest::create([
+                'hospital_id' => $request->hospital_id,
+                'donor_id' => $request->donor_id,
+                'blood_type' => $request->blood_type,
+                'units' => $request->units,
+                'request_date' => $request->request_date,
+                'notes' => $request->notes,
+            ]);
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+            return redirect()->back()->with('success', 'Blood donation request submitted successfully.');
+        } catch (\Exception $e) {
+            dd($e->getMessage());
+            return redirect()->back()->with('error', 'An error occurred while processing your request.');
+        }
     }
 }

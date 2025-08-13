@@ -2,140 +2,105 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hospital Registration</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous">
-    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Request Form</title>
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
 </head>
 
-<body class="min-h-screen bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center p-4">
+<body class="min-h-screen bg-gray-100 flex items-center justify-center p-4">
 
     <div class="bg-white rounded-xl shadow-lg w-full max-w-2xl p-8">
-        <h2 class="text-3xl font-bold mb-8 text-center text-gray-800">Hospital Registration</h2>
+        <h2 class="text-3xl font-bold mb-8 text-center text-gray-800">Blood Request Form</h2>
 
-        <form action="/register-hospital" method="POST" class="space-y-6">
+        <!-- Success Message -->
+        @if (session('success'))
+            <div class="mb-4 p-3 bg-green-100 border border-green-400 text-green-700 rounded">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        <!-- Validation Errors -->
+        @if ($errors->any())
+            <div class="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded">
+                <ul class="list-disc list-inside">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <form action="{{ route('blood-request.store') }}" method="POST" class="grid grid-cols-1 gap-4">
+            @csrf
+
             <!-- Hospital Name -->
             <div>
-                <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Hospital Name</label>
-                <div
-                    class="flex items-center border border-gray-300 rounded-md shadow-sm focus-within:ring-2 focus-within:ring-indigo-500">
-                    <span class="px-3 text-gray-400"><i class="fas fa-hospital"></i></span>
-                    <input type="text" id="name" name="name" required placeholder="Enter hospital name"
-                        class="flex-1 py-2 px-2 border-0 focus:outline-none focus:ring-0 text-sm" />
-                </div>
+                <label class="block text-sm font-medium">Select Hospital *</label>
+                <select name="hospital_id" required class="w-full border rounded px-3 py-2 text-sm">
+                    <option value="">-- Choose Hospital --</option>
+                    @foreach ($hospitals as $hospital)
+                        <option value="{{ $hospital->id }}" {{ old('hospital_id') == $hospital->id ? 'selected' : '' }}>
+                            {{ $hospital->name }}
+                        </option>
+                    @endforeach
+                </select>
+                @error('hospital_id')
+                    <p class="text-red-600 text-sm">{{ $message }}</p>
+                @enderror
             </div>
 
-            <!-- Address -->
+            <!-- Blood Type -->
             <div>
-                <label for="address" class="block text-sm font-medium text-gray-700 mb-1">Address</label>
-                <div
-                    class="flex items-start border border-gray-300 rounded-md shadow-sm focus-within:ring-2 focus-within:ring-indigo-500">
-                    <span class="px-3 pt-2 text-gray-400"><i class="fas fa-map-marker-alt"></i></span>
-                    <textarea id="address" name="address" rows="3" required placeholder="Enter full address"
-                        class="flex-1 py-2 px-2 border-0 focus:outline-none focus:ring-0 text-sm resize-none"></textarea>
-                </div>
+                <label class="block text-sm font-medium">Blood Type *</label>
+                <select name="blood_type" required class="w-full border rounded px-3 py-2 text-sm">
+                    <option value="">Select Blood Type</option>
+                    @foreach (['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'] as $type)
+                        <option value="{{ $type }}" {{ old('blood_type') == $type ? 'selected' : '' }}>
+                            {{ $type }}
+                        </option>
+                    @endforeach
+                </select>
             </div>
 
-            <!-- Email -->
+            <!-- Units Required -->
             <div>
-                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Contact Email</label>
-                <div
-                    class="flex items-center border border-gray-300 rounded-md shadow-sm focus-within:ring-2 focus-within:ring-indigo-500">
-                    <span class="px-3 text-gray-400"><i class="fas fa-envelope"></i></span>
-                    <input type="email" id="email" name="email" required placeholder="hospital@example.com"
-                        class="flex-1 py-2 px-2 border-0 focus:outline-none focus:ring-0 text-sm" />
-                </div>
+                <label class="block text-sm font-medium">Units Required *</label>
+                <input type="number" name="units" min="1" value="{{ old('units') }}" required
+                    class="w-full border rounded px-3 py-2 text-sm" />
             </div>
 
-            <!-- Phone -->
+            <!-- Request Date -->
             <div>
-                <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Contact Phone</label>
-                <div
-                    class="flex items-center border border-gray-300 rounded-md shadow-sm focus-within:ring-2 focus-within:ring-indigo-500">
-                    <span class="px-3 text-gray-400"><i class="fas fa-phone"></i></span>
-                    <input type="tel" id="phone" name="phone" required placeholder="+1 (123) 456-7890"
-                        class="flex-1 py-2 px-2 border-0 focus:outline-none focus:ring-0 text-sm" />
-                </div>
+                <label class="block text-sm font-medium">Request Date *</label>
+                <input type="date" name="request_date" min="{{ now()->format('Y-m-d') }}"
+                    value="{{ old('request_date', date('Y-m-d')) }}" required
+                    class="w-full border rounded px-3 py-2 text-sm" />
             </div>
 
-            <!-- Blood Types -->
+            <!-- Notes -->
             <div>
-                <label for="blood_types" class="block text-sm font-medium text-gray-700 mb-1">Blood Types
-                    Handled</label>
-                <div
-                    class="flex items-center border border-gray-300 rounded-md shadow-sm focus-within:ring-2 focus-within:ring-indigo-500">
-                    <span class="px-3 text-gray-400"><i class="fas fa-tint"></i></span>
-                    <select id="blood_types" name="blood_types[]" multiple
-                        class="flex-1 py-2 px-2 border-0 focus:outline-none focus:ring-0 text-sm bg-white">
-                        <option value="A+">A+</option>
-                        <option value="A-">A-</option>
-                        <option value="B+">B+</option>
-                        <option value="B-">B-</option>
-                        <option value="AB+">AB+</option>
-                        <option value="AB-">AB-</option>
-                        <option value="O+">O+</option>
-                        <option value="O-">O-</option>
-                    </select>
-                </div>
-                <p class="mt-1 text-xs text-gray-500">Hold Ctrl (Windows) / Cmd (Mac) to select multiple options.</p>
-            </div>
-
-            <!-- Password -->
-            <div>
-                <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
-                <div
-                    class="flex items-center border border-gray-300 rounded-md shadow-sm focus-within:ring-2 focus-within:ring-indigo-500">
-                    <span class="px-3 text-gray-400"><i class="fas fa-lock"></i></span>
-                    <input type="password" id="password" name="password" required placeholder="Enter a strong password"
-                        class="flex-1 py-2 px-2 border-0 focus:outline-none focus:ring-0 text-sm" />
-                </div>
-            </div>
-
-            <!-- Confirm Password -->
-            <div>
-                <label for="password_confirmation" class="block text-sm font-medium text-gray-700 mb-1">Confirm
-                    Password</label>
-                <div
-                    class="flex items-center border border-gray-300 rounded-md shadow-sm focus-within:ring-2 focus-within:ring-indigo-500">
-                    <span class="px-3 text-gray-400"><i class="fas fa-lock"></i></span>
-                    <input type="password" id="password_confirmation" name="password_confirmation" required
-                        placeholder="Confirm your password"
-                        class="flex-1 py-2 px-2 border-0 focus:outline-none focus:ring-0 text-sm" />
-                </div>
+                <label class="block text-sm font-medium">Additional Notes</label>
+                <textarea name="notes" rows="3" class="w-full border rounded px-3 py-2 text-sm">{{ old('notes') }}</textarea>
             </div>
 
             <!-- Submit -->
             <div>
                 <button type="submit"
-                    class="w-full py-3 px-4 rounded-md shadow-sm text-sm font-medium text-white bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-700 hover:to-indigo-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition">
-                    Register Hospital
+                    class="w-full py-2 px-4 rounded-md bg-red-600 hover:bg-red-700 text-white font-medium">
+                    Submit Blood Request
                 </button>
             </div>
         </form>
-
-        <p class="mt-6 text-center text-sm text-gray-600">
-            Already registered?
-            <a href="/login" class="text-indigo-600 hover:text-indigo-500">Log in here</a>
-        </p>
+        <div class="mt-6 text-center">
+            <a href="/"
+                class="inline-flex items-center px-4 py-2 bg-gray-200 text-gray-800 rounded-md shadow-sm hover:bg-gray-300 transition">
+                <i class="fas fa-home mr-2"></i> Back to Home
+            </a>
+        </div>
     </div>
 
-    <script>
-        // Simple client-side password match validation
-        document.querySelector('form').addEventListener('submit', (e) => {
-            const pass = document.getElementById('password').value;
-            const confirm = document.getElementById('password_confirmation').value;
-            if (pass !== confirm) {
-                e.preventDefault();
-                alert('Passwords do not match!');
-            }
-        });
-    </script>
 </body>
 
 </html>
