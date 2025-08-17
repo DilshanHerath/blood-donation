@@ -41,7 +41,7 @@ class DonorController extends Controller
             ]);
 
             Donor::create($validated);
-            return redirect()->route('donor-blood-donations.create')->with('success', 'Hospital registered successfully.');
+            return redirect()->route('donor-blood-request.create')->with('success', 'Donor registered successfully.');
         } catch (\Exception $e) {
             return redirect()->back()->with('error', 'An error occurred while processing your request.');
         }

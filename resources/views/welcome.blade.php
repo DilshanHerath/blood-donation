@@ -186,7 +186,7 @@
                         <i class="fas fa-tint"></i>
                         <h5 class="fw-bold">Donor Blood Donation</h5>
                         <p>Donors can log their blood donations to help save lives.</p>
-                        <a href="#" class="btn btn-modern">Go</a>
+                        <a href="donor-blood-donations/create" class="btn btn-modern">Go</a>
                     </div>
                 </div>
 

@@ -12,7 +12,7 @@
 <body class="min-h-screen bg-gray-100 flex items-center justify-center p-4">
 
     <div class="bg-white rounded-xl shadow-lg w-full max-w-2xl p-8">
-        <h2 class="text-3xl font-bold mb-8 text-center text-gray-800">Blood Request Form</h2>
+        <h2 class="text-3xl font-bold mb-8 text-center text-gray-800">Hospital Blood Request Form</h2>
 
         <!-- Success Message -->
         @if (session('success'))
